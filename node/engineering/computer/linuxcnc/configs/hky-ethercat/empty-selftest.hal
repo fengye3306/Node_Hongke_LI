@@ -1,0 +1,11 @@
+# 基底空设备自检：不声明真实主站/从站、不配置 PDO、不发送使能或运动指令。
+loadusr -W /usr/bin/lcec_conf /home/admin/linuxcnc-base-env/ethercat-base-20261028/empty.xml
+loadrt lcec
+show comp
+show pin lcec.*
+show funct lcec.*
+getp lcec.conf.master-count
+getp lcec.conf.slave-count
+getp lcec.slaves-responding
+unloadrt lcec
+unloadusr lcec_conf

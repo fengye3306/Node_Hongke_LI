@@ -1,0 +1,15 @@
+--- a/DEBIAN/control
++++ b/DEBIAN/control
+@@ -1,10 +1,10 @@
+ Package: linuxcnc-uspace-dev
+ Source: linuxcnc
+-Version: 1:2.9.8
++Version: 1:2.9.8+local1
+ Architecture: arm64
+ Maintainer: LinuxCNC Developers <emc-developers@lists.sourceforge.net>
+ Installed-Size: 1330
+-Depends: python3:any, python3-serial, linuxcnc-uspace (= 1:2.9.8), udev, python3-yapps
++Depends: python3:any, python3-serial, linuxcnc-uspace (= 1:2.9.8+local1), udev, python3-yapps
+ Conflicts: linuxcnc-dev, linuxcnc-sim-dev
+ Section: devel
+ Priority: optional

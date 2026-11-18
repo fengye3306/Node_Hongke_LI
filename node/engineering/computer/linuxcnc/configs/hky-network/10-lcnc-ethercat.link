@@ -1,0 +1,6 @@
+[Match]
+Path=platform-fe1c0000.ethernet
+
+[Link]
+NamePolicy=
+Name=ecat0

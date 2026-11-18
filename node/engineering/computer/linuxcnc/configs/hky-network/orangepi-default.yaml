@@ -1,0 +1,11 @@
+network:
+  version: 2
+  renderer: NetworkManager
+  ethernets:
+    mgmt0:
+      dhcp4: false
+      dhcp6: false
+      accept-ra: false
+      addresses:
+        - 192.168.1.31/24
+      link-local: []

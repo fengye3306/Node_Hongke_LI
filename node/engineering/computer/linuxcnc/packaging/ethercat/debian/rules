@@ -1,0 +1,83 @@
+#!/usr/bin/make -f
+# -*- makefile -*-
+
+export DH_VERBOSE = 1
+include /usr/share/dpkg/architecture.mk
+
+DEB_VERSION := $(shell dpkg-parsechangelog -SVersion | cut -d- -f1)
+DKMS_SRC := $(CURDIR)/debian/ethercat-dkms/usr/src/ethercat-$(DEB_VERSION)
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	./bootstrap
+	# 本机只使用 generic；用户库和 DKMS 模块采用相同功能开关。
+	# --disable-kernel builds only the userspace parts here; the kernel
+	# modules are rebuilt from the DKMS source at install time with the
+	# same flags (see debian/dkms.conf).
+	# Userspace-only configure: library and tool. Driver selection lives
+	# in debian/dkms.conf (re-runs configure at install time against the
+	# running kernel). Feature flags here must match so the exported
+	# ecrt.h matches what the kernel module exposes.
+	./configure \
+		--prefix=/usr \
+		--libdir=/usr/lib/$(DEB_HOST_MULTIARCH) \
+		--sysconfdir=/etc \
+		--localstatedir=/var \
+		--with-systemdsystemunitdir=/lib/systemd/system \
+		--disable-kernel \
+		--disable-8139too \
+		--disable-eoe \
+		--disable-cycles \
+		--enable-hrtimer \
+		--disable-rtdm \
+		--disable-debug-if \
+		--disable-debug-ring \
+		--disable-regalias \
+		--disable-tty \
+		--disable-wildcards \
+		--enable-sii-assign \
+		--enable-rt-syslog
+
+override_dh_auto_build:
+	$(MAKE)
+
+override_dh_auto_install:
+	$(MAKE) install DESTDIR=$(CURDIR)/debian/tmp
+
+	# Stage a clean source tree for DKMS under the versioned directory
+	# it expects. Build artefacts, VCS metadata, repo-local helpers and
+	# the dev-only workflow files stay out.
+	install -d $(DKMS_SRC)
+	tar \
+	    --exclude=./debian --exclude=./.github \
+	    --exclude='.git' --exclude='.gitmodules' --exclude='.gitignore' \
+	    --exclude=./MERGE_CANDIDATES.md \
+	    --exclude=./.gitlab-ci.yml --exclude=./.clang-format \
+	    --exclude=./autom4te.cache --exclude=./test_dist \
+	    --exclude=./config.log --exclude=./config.status \
+	    --exclude=./stamp-h1 --exclude=./libtool \
+	    --exclude='./lib/.libs' --exclude='./lib/.deps' \
+	    --exclude='./tool/.deps' --exclude='./master/.tmp_*' \
+	    --exclude='.deps' \
+	    --exclude='*.o' --exclude='*.o.cmd' --exclude='*.o.d' \
+	    --exclude='*.lo' --exclude='*.la' \
+	    --exclude='*.ko' --exclude='*.ko.cmd' \
+	    --exclude='*.mod' --exclude='*.mod.c' --exclude='*.mod.cmd' \
+	    --exclude='Module.symvers' --exclude='.Module.symvers.cmd' \
+	    --exclude='modules.order' --exclude='*.order.cmd' \
+	    --exclude='.module-common.o' --exclude='.module-common.o.cmd' \
+	    -cf - . | tar -C $(DKMS_SRC) -xf -
+	install -m 0644 debian/dkms.conf $(DKMS_SRC)/dkms.conf
+
+override_dh_auto_clean:
+	$(MAKE) distclean || true
+	rm -rf autom4te.cache
+
+override_dh_installsystemd:
+	# Master systemd service ships as /usr/lib/systemd/system/ethercat.service
+	dh_installsystemd -p ethercat-master --name=ethercat --no-start --no-enable ethercat.service
+
+override_dh_strip:
+	dh_strip

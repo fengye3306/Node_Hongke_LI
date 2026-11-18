@@ -1,0 +1,13 @@
+说明：厂商 RT 树实现并公开声明了 rt_mutex_trylock，但缺少供内核内模块使用的导出。
+按 Linux v5.10.160 上游的 GPL 导出补齐；不修改锁算法，不关闭模块链接检查。
+参考：https://github.com/gregkh/linux/blob/v5.10.160/kernel/locking/rtmutex.c
+
+diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
+--- a/kernel/locking/rtmutex.c
++++ b/kernel/locking/rtmutex.c
+@@ -2076,4 +2076,5 @@
+ }
++EXPORT_SYMBOL_GPL(rt_mutex_trylock);
+ 
+ void __sched __rt_mutex_unlock(struct rt_mutex *lock)
+ {

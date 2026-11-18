@@ -1,0 +1,14 @@
+说明：ratelimit_state 只使用 raw_spinlock_t，不应在 printk 的早期包含链中引入 RT spinlock_t。
+依据：Sebastian Andrzej Siewior 的上游 locking 修复；厂商分支已具备独立 raw 类型头文件，仅缺此处包含切换。
+参考：https://lists.openwall.net/linux-kernel/2021/11/29/880
+
+diff --git a/include/linux/ratelimit_types.h b/include/linux/ratelimit_types.h
+--- a/include/linux/ratelimit_types.h
++++ b/include/linux/ratelimit_types.h
+@@ -4,5 +4,5 @@
+ 
+ #include <linux/bits.h>
+ #include <linux/param.h>
+-#include <linux/spinlock_types.h>
++#include <linux/spinlock_types_raw.h>
+ 
