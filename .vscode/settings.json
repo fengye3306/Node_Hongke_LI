@@ -58,7 +58,10 @@
   "C_Cpp_Runner.showCompilationTime": false,
   "C_Cpp_Runner.useLinkTimeOptimization": false,
   "C_Cpp_Runner.msvcSecureNoWarnings": false,
-  "Lua.workspace.ignoreDir": [],
+  "Lua.workspace.ignoreDir": [
+    "*.tsp",
+    "*.tspa"
+  ],
   "Lua.diagnostics.libraryFiles": "Disable",
   "Lua.runtime.version": "Lua 5.1",
   "Lua.runtime.builtin": {
@@ -84,8 +87,9 @@
     "utf8": "disable"
   },
   "Lua.workspace.library": [
-    "c:\\Users\\lihon\\.vscode\\extensions\\tektronix.tsp-toolkit-1.5.2-win32-x64\\node_modules\\@tektronix\\keithley_instrument_libraries\\keithley_instrument_libraries\\tsp-lua-5.0",
-    "c:\\Users\\lihon\\.vscode\\extensions\\tektronix.tsp-toolkit-1.5.2-win32-x64\\node_modules\\@tektronix\\keithley_instrument_libraries\\keithley_instrument_libraries\\nodes_definitions"
+    "c:\\Users\\lihon\\.vscode\\extensions\\tektronix.tsp-toolkit-1.6.0-win32-x64\\node_modules\\@tektronix\\keithley_instrument_libraries\\keithley_instrument_libraries\\tsp-lua-5.0",
+    "c:\\Users\\lihon\\.vscode\\extensions\\tektronix.tsp-toolkit-1.6.0-win32-x64\\node_modules\\@tektronix\\keithley_instrument_libraries\\keithley_instrument_libraries\\nodes_definitions"
   ],
-  "Lua.workspace.preloadFileSize": 2000
+  "Lua.workspace.preloadFileSize": 2000,
+  "Lua.diagnostics.ignoredFiles": "Opened"
 }
