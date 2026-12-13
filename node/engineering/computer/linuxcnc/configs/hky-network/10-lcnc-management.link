@@ -1,6 +1,0 @@
-[Match]
-Path=platform-fe190000.pcie-pci-0004:41:00.0
-
-[Link]
-NamePolicy=
-Name=mgmt0
