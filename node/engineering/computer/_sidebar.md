@@ -2,7 +2,7 @@
 
 
 * **多级**
-* [LinuxCNC](./linuxcnc/README.md)
+* [运动控制](./Motion/README.md)
 
 
 * **单项**
