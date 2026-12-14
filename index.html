@@ -57,6 +57,16 @@
   <div id="app"></div>
 
   <script>
+    // 兼容旧侧栏生成的重复 singleFile 路径，保留笔记的章节参数。
+    function normalizeNotePath() {
+      const hash = location.hash.replace(/^(#\/node\/[^?#]*?\/singleFile\/)(?:singleFile\/)+/, '$1');
+      if (hash !== location.hash) {
+        history.replaceState(history.state, '', hash);
+      }
+    }
+    normalizeNotePath();
+    window.addEventListener('hashchange', normalizeNotePath);
+
     window.$docsify = {
       name         : '枫叶笔记',
       repo         : '',
@@ -95,11 +105,9 @@
       }
     }
   </script>
-  <!-- Docsify ---------- -->
-  <!-- 最新版本 -->
-  <!-- <script src="//cdn.jsdelivr.net/npm/docsify@4"></script>  -->
-  <!-- 截止至2019年6月6日的最新版本 -->
-  <script src="static/docsify/lib/docsify.min.js"></script> 
+  <!-- Docsify 4.13.1 -->
+  <script src="static/docsify/lib/docsify.min.js"></script>
+  <script src="static/docsify/lib/plugins/relative-sidebar.js"></script>
 
   <script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
   <script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/emoji.min.js"></script>
