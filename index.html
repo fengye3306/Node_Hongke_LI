@@ -14,10 +14,28 @@
   <link rel="stylesheet" href="static/docsify/themes/vue.css">
 
   <style>
-    /*列宽度自适应不换行*/  
-    table td {
-      width: 10%;
-      white-space: nowrap;
+    /* 表格随正文宽度排版，长键名和路径可在单元格内换行。 */
+    .markdown-section table {
+      display: table;
+      table-layout: auto;
+      width: 100%;
+    }
+    .markdown-section th,
+    .markdown-section td {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      text-align: left;
+      vertical-align: top;
+    }
+    .markdown-section table code {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 600px) {
+      .markdown-section th,
+      .markdown-section td {
+        padding: 5px 4px;
+      }
     }
     /*表头颜色*/
     table thead {
@@ -82,7 +100,7 @@
       mergeNavbar  : true,
       topMargin    : 90,         //你的内容页在滚动到指定的锚点时，距离页面顶部有一定空间
       themeable    : {
-        responsiveTables: true
+        responsiveTables: false
       },
       search: {
         maxAge: 86400000,
