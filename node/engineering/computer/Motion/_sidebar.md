@@ -1,5 +1,7 @@
 * [返回](../README.md)
 
+* [实时性](./D01.md)
+* [EtherCAT](./D02.md)
 
 * **linuxcnc设计解析**
 * [配置文件](./R01.md)
