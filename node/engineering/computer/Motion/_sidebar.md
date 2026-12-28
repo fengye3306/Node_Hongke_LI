@@ -11,6 +11,9 @@
 * [EtherCAT](./D02.md)
 * [CiA 402](./D03.md)
 * [ros2 control](./D04.md)
+* [ros2](./D05.md)
+* [	Orocos RTT](./D06.md)
+* [运动平台设计](./D07.md)
 
 * **Ros**
 
