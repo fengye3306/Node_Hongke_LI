@@ -9,3 +9,8 @@
 
 **伺服系统**
 * [2. 伺服调机](./servo-tuning.md)
+* [3. 控制模式](./control-modes.md)
+
+**问答探索**
+* [1. 从负载惯量到伺服前馈](./explorations/servo-control.md)
+* [2. 从位置误差到带宽与前馈](./explorations/position-loop-gain.md)
