@@ -15,3 +15,4 @@
 * [1. 从负载惯量到伺服前馈](./explorations/servo-control.md)
 * [2. 从位置误差到带宽与前馈](./explorations/position-loop-gain.md)
 * [3. 从机械刚性到低频抑振](./explorations/low-frequency-vibration.md)
+* [4. 从 EtherCAT 到伺服运动控制](./explorations/ethercat-servo-control.md)
