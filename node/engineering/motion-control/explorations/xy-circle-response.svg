@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="652" viewBox="0 0 930 652" role="img" aria-labelledby="title desc">
+  <title id="title">同一个画圆指令，六种双轴响应</title>
+  <desc id="desc">灰色虚线是半径十毫米的目标圆，蓝色实线是两轴合成的轨迹。共同延迟时仍重合。单轴衰减或相位偏差产生椭圆。等幅衰减会缩小半径。相差一百八十度或零度时退化为直线。</desc>
+  <rect width="930" height="652" rx="16" fill="#f6f9fc"/>
+  <style>text{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#17344c;font-size:18px}.note{font-size:16px;fill:#395974}.axis{font:italic 14px Arial;fill:#597893}</style>
+  <path d="M248 30h46" stroke="#8296a7" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <text x="306" y="36">目标圆（半径 10 mm）</text>
+  <path d="M526 30h46" stroke="#007876" stroke-width="4"/>
+  <text x="584" y="36">实际轨迹</text>
+  <defs>
+    <g id="frame">
+      <rect x="-144" y="-120" width="288" height="280" rx="10" fill="white" stroke="#d3e0e8"/>
+      <path d="M-110 0H110M0 110V-110" fill="none" stroke="#beccd6" stroke-width="1.25"/>
+      <text x="119" y="5" class="axis">X</text><text class="axis" x="9" y="-98">Y</text>
+      <circle r="88" fill="none" stroke="#8296a7" stroke-width="2.5" stroke-dasharray="6 5"/>
+    </g>
+  </defs>
+  <g transform="translate(163 180)">
+    <use href="#frame"/>
+    <g stroke="#007876" stroke-width="4" stroke-linecap="round" fill="none"><circle r="88"/></g>
+    <text text-anchor="middle" y="122" font-weight="bold">两轴共同晚 0.25 s</text>
+    <text text-anchor="middle" y="146" class="note">半径 10 mm，仍重合</text>
+  </g>
+  <g transform="translate(465 180)">
+    <use href="#frame"/>
+    <g stroke="#007876" stroke-width="4" stroke-linecap="round" fill="none"><ellipse rx="88" ry="70.4"/></g>
+    <text text-anchor="middle" y="122" font-weight="bold">只有 Y 振幅降至 80%</text>
+    <text text-anchor="middle" y="146" class="note">横向 20 mm，纵向 16 mm</text>
+  </g>
+  <g transform="translate(767 180)">
+    <use href="#frame"/>
+    <g stroke="#007876" stroke-width="4" stroke-linecap="round" fill="none"><circle r="70.4"/></g>
+    <text text-anchor="middle" y="122" font-weight="bold">两轴振幅都降至 80%</text>
+    <text text-anchor="middle" y="146" class="note">半径缩小到 8 mm</text>
+  </g>
+  <g transform="translate(163 474)">
+    <use href="#frame"/>
+    <g stroke="#007876" stroke-width="4" stroke-linecap="round" fill="none"><ellipse rx="95.3348" ry="79.9954" transform="rotate(45)"/></g>
+    <text text-anchor="middle" y="122" font-weight="bold">相差 100°</text>
+    <text text-anchor="middle" y="146" class="note">等幅，椭圆倾斜</text>
+  </g>
+  <g transform="translate(465 474)">
+    <use href="#frame"/>
+    <g stroke="#007876" stroke-width="4" stroke-linecap="round" fill="none"><path d="M-88 -88L88 88"/></g>
+    <text text-anchor="middle" y="122" font-weight="bold">相差 180°</text>
+    <text text-anchor="middle" y="146" class="note">沿负斜率直线往复</text>
+  </g>
+  <g transform="translate(767 474)">
+    <use href="#frame"/>
+    <g stroke="#007876" stroke-width="4" stroke-linecap="round" fill="none"><path d="M-88 88L88 -88"/></g>
+    <text text-anchor="middle" y="122" font-weight="bold">相差 0°</text>
+    <text text-anchor="middle" y="146" class="note">沿正斜率直线往复</text>
+  </g>
+</svg>
